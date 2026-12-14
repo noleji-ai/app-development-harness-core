@@ -44,7 +44,14 @@ test("resuming a later failed stage does not repeat design after consuming lean 
   await executeCli(["run", "--project", project, "--request", "Build a customer app"], io, services)
 
   // When the unchanged failed run resumes through normal decision reconciliation.
+  const store = new ProjectStore(project)
+  const before = await store.loadManifest("run-lean-retry")
+  expect(before.currentStage).toBe("technology-optimization")
+  expect(before.releaseReady).toBeFalse()
   await executeCli(["resume", "--project", project], io, services)
+  const after = await store.loadManifest("run-lean-retry")
+  expect(after.releaseReady).toBeFalse()
+  expect(after.stages["design-candidates"]).toEqual(before.stages["design-candidates"])
 
   // Then already consumed scope/design approvals cause no repeated design model call.
   const ledger = await readFile(join(project, ".app-harness/evidence/model-usage.jsonl"), "utf8")
