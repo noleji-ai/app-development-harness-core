@@ -1,6 +1,23 @@
 # App Development Harness Core
 
-A local-first CLI and Codex plugin for resumable app-development work, explicit decisions and inspectable verification records. The aim is reusable infrastructure for small open-source teams. [한국어 안내](README.ko.md) · [Project introduction](https://noleji-ai.github.io/app-development-harness-core/)
+Resume a failed app build without repeating approved design work. This CLI and Codex plugin records decisions and checks the evidence for each stage before reusing it. [한국어 안내](README.ko.md) · [Project introduction](https://noleji-ai.github.io/app-development-harness-core/)
+
+## What happens when you retry?
+
+Try three cases on macOS with Bun 1.3.11 and Node.js 22+ from the repository root. Installation downloads dependencies. The demo uses temporary projects and a simulated Codex process, with no API key.
+
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run demo:resume
+```
+
+| Scenario | What the five checks establish |
+| --- | --- |
+| Technology selection fails twice | Design runs once. The retry remains unready for release. |
+| You withdraw scope approval | Resume stops at the scope decision. |
+| Evidence changes | The harness rejects a receipt for another stage and refuses invalidated output. It also removes newly planted checkpoint files. |
+
+Inspect the [retry and approval tests](tests/integration/lean-resume-decision.test.ts) and [checkpoint tests](tests/integration/checkpoint-integrity.test.ts). To report a discrepancy, include your OS, Bun and Node versions, failing test name and redacted output in a [new issue](https://github.com/noleji-ai/app-development-harness-core/issues/new/choose).
 
 This early source baseline derives from App Development Harness 1.2.0. It starts with a curated snapshot and no private Git history. External adoption, school deployments and OpenAI program selection have not been established. See [provenance](PROVENANCE.md) and [current verification](docs/verification.md).
 

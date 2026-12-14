@@ -2,6 +2,19 @@
 
 App Development Harness Core는 앱 개발 작업의 상태·결정·검사 근거를 남기는 명령줄 도구와 Codex 플러그인입니다. 작은 오픈소스 팀도 재현 가능한 흐름을 사용하도록 기존 1.2.0 소스를 정리했습니다. [English](README.md)
 
+## 실패한 작업을 다시 실행하면 어떻게 될까요?
+
+macOS에서 Bun 1.3.11과 Node.js 22 이상을 준비하고 저장소 루트에서 실행하세요. 설치할 때 의존성을 내려받습니다. 예제는 임시 폴더와 모의 Codex를 사용하며 API 키가 필요 없습니다.
+
+```sh
+bun install --frozen-lockfile --ignore-scripts
+bun run demo:resume
+```
+
+다섯 테스트로 세 가지 상황을 확인합니다. 기술 선택이 두 번 실패해도 설계는 한 번만 실행되며 출시 가능 상태로 바뀌지 않습니다. 사용자가 범위 승인을 철회하면 해당 단계에서 멈춥니다. 다른 단계의 실행 기록이나 무효화된 결과물도 재사용하지 않습니다.
+
+검증 코드는 [작업 재개와 승인](tests/integration/lean-resume-decision.test.ts), [체크포인트 검사](tests/integration/checkpoint-integrity.test.ts)에서 확인할 수 있습니다.
+
 ## 먼저 로컬 예제로 확인하기
 
 macOS와 Node.js 22 이상을 기준으로 확인합니다. `dist/` 실행 파일로 의존성 설치나 모델 호출 없이 새 임시 폴더의 초기화·상태·진단을 확인할 수 있습니다.
